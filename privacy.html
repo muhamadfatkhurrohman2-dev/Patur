@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="privacy"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initPrivacy() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Kebijakan Privasi</h1>
+                    <div class="privacy-content">
+                        <h2>1. Informasi yang Kami Kumpulkan</h2>
+                        <p>Kami mengumpulkan informasi berikut saat Anda menggunakan Fatur Store:</p>
+                        <ul>
+                            <li><strong>Informasi Personal:</strong> Nama, email, nomor telepon, alamat pengiriman</li>
+                            <li><strong>Informasi Pesanan:</strong> Daftar pesanan, produk yang dibeli, total pembayaran</li>
+                            <li><strong>Informasi Teknis:</strong> Alamat IP, jenis browser, sistem operasi, waktu akses</li>
+                            <li><strong>Cookie:</strong> Informasi tentang preferensi dan penggunaan situs kami</li>
+                        </ul>
+
+                        <h2>2. Kami Menggunakan Informasi untuk</h2>
+                        <p>Kami menggunakan informasi yang kami kumpulkan untuk:</p>
+                        <ul>
+                            <li>Memproses pesanan dan pengiriman</li>
+                            <li>Memperbaiki layanan kami</li>
+                            <li>Mengirimkan promo dan update</li>
+                            <li>Menganalisis penggunaan situs</li>
+                        </ul>
+
+                        <h2>3. Pembagian Informasi</h2>
+                        <p>Kami tidak menjual informasi pribadi kami kepada pihak ketiga. Kami dapat membagikan informasi hanya:</p>
+                        <ul>
+                            <li>Seperti yang diperlukan untuk memproses pesanan</li>
+                            <li>Secara hukum atau dengan izin dari pengguna</li>
+                        </ul>
+
+                        <h2>4. Keamanan Data</h2>
+                        <p>Kami mengambil langkah-langkah yang sesuai untuk melindungi informasi pribadi kami.</p>
+
+                        <h2>5. Hak Anda</h2>
+                        <p>Anda memiliki hak untuk:</p>
+                        <ul>
+                            <li>Akses dan memperbaiki informasi pribadi</li>
+                            <li>Mengambil kembali persetujuan</li>
+                            <li>Mengajukan keluhan ke otoritas terkaya</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        initPrivacy();
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainabilitas - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="sustainability"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initSustainability() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Sustainabilitas</h1>
+                    <div class="sustainability-content">
+                        <h2>Komitmen Kami</h2>
+                        <p>Fatur Store berkomitmen beroperasi dengan cara yang bertanggung jawab terhadap lingkungan dan komunitas.</p>
+
+                        <h2>Inisiatif Hijau</h2>
+                        <ul>
+                            <li><strong>Paket Pengiriman Ramah Lingkungan:</strong> Kami menggunakan bahan paket yang dapat didaur ulang.</li>
+                            <li><strong>Produk Lokal:</strong> Memfokuskan pada produk dari pedagang lokal Indonesia untuk mengurangi jejak karbon transportasi.</li>
+                            <li><strong>Embalase Minimal:</strong> Mengurasi penggunaan plastik sekali pakai dalam operasi kami.</li>
+                            <li><strong>Offset karbon:</strong>Berpartisipasi dalam program offset karbon untuk menyeimbangkan emisi dari logistik kami.</li>
+                        </ul>
+
+                        <h2>Tanggung Jawab Sosial</h2>
+                        <p>Kami mendukung:</p>
+                        <ul>
+                            <li>Gaji wajar bagi pedagang partner kami</li>
+                            <li>Praktik bisnis yang etis</li>
+                            <li>Pendidikan dan pengembangan tenaga kerja lokal</li>
+                        </ul>
+
+                        <h2>Tujuan Masa Depan</h2>
+                        <p>Fatur Store berkomitmen untuk:</p>
+                        <ul>
+                            <li>Mengurangi emisi karbon 50% hingga tahun 2030</li>
+                            <li>Meningkatkan penggunaan paket ramah lingkungan hingga 100%</li>
+                            <li>Mendorong praktik bisnis berkelanjutan di seluruh rantai nilai kami</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        initSustainability();
+    </script>
+</body>
+</html>

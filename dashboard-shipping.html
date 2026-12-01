@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Pengiriman - Admin Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo"><a href="../index.html">Fatur Store</a></div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="dashboard-products.html" class="nav-item">Produk</a>
+                <a href="dashboard-orders.html" class="nav-item">Pesanan</a>
+                <a href="dashboard-vouchers.html" class="nav-item">Voucher</a>
+                <a href="dashboard-shipping.html" class="nav-item active">Pengiriman</a>
+                <a href="dashboard-promos.html" class="nav-item">Promo</a>
+            </nav>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-header"><h1>Kelola Pengiriman</h1></header>
+            <div class="dashboard-content">
+                <div class="add-section">
+                    <button class="btn btn--primary btn--sm" id="add-shipping-btn">Tambah Metode</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Harga</th>
+                            <th>Estimasi</th>
+                            <th>Deskripsi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shipping-list"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function renderShipping() {
+            await store.initialize();
+            const methods = store.getShippingMethods();
+            const list = document.getElementById('shipping-list');
+
+            list.innerHTML = methods.map(m => `
+                <tr>
+                    <td>${m.name}</td>
+                    <td>${store.formatPrice(m.price)}</td>
+                    <td>${m.estimatedDays} hari</td>
+                    <td>${m.description}</td>
+                    <td><button class="btn-link">Edit</button> <button class="btn-link text-danger">Hapus</button></td>
+                </tr>
+            `).join('');
+        }
+
+        renderShipping();
+    </script>
+</body>
+</html>

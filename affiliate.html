@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kekinian - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="affiliate"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initAffiliate() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Program Afiliasi</h1>
+                    <div class="affiliate-card">
+                        <h2>Dapatkan Komisi</h2>
+                        <p>Gabunglah program afiliasi kami dan dapatkan komisi setiap kali pelanggan Anda melakukan pembelian.</p>
+                        <ul>
+                            <li>Komisi 5% dari setiap transaksi</li>
+                            <li>Potongan link referensi unik</li>
+                            <li>Pelacakan komisi dalam waktu nyata</li>
+                            <li>Pembayaran mingguan</li>
+                        </ul>
+                        <button class="btn btn--primary">Daftar Program Afiliasi</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        initAffiliate();
+    </script>
+</body>
+</html>

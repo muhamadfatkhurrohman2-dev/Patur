@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Pesanan - Admin Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo"><a href="../index.html">Fatur Store</a></div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="dashboard-products.html" class="nav-item">Produk</a>
+                <a href="dashboard-orders.html" class="nav-item active">Pesanan</a>
+                <a href="dashboard-vouchers.html" class="nav-item">Voucher</a>
+                <a href="dashboard-shipping.html" class="nav-item">Pengiriman</a>
+                <a href="dashboard-promos.html" class="nav-item">Promo</a>
+            </nav>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-header"><h1>Kelola Pesanan</h1></header>
+            <div class="dashboard-content">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID Pesanan</th>
+                            <th>Pelanggan</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-list"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function renderOrders() {
+            await store.initialize();
+            const orders = store.getOrders();
+            const list = document.getElementById('order-list');
+
+            list.innerHTML = orders.map(o => `
+                <tr>
+                    <td>${o.id}</td>
+                    <td>${o.shippingAddress.firstName} ${o.shippingAddress.lastName}</td>
+                    <td>${store.formatPrice(o.total)}</td>
+                    <td><span class="badge badge--${o.status}">${o.status}</span></td>
+                    <td><button class="btn-link">Detail</button></td>
+                </tr>
+            `).join('');
+        }
+
+        renderOrders();
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saya Suka Ini - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="wishlist"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initWishlist() {
+            await store.initialize();
+            const wishlist = store.getWishlist();
+
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Saya Suka Ini</h1>
+                    ${wishlist.length === 0
+                        ? '<p>Belum ada produk di wishlist Anda.</p><a href="../index.html" class="btn btn--primary">Mulai Berbelanja</a>'
+                        : `
+                        <div class="wishlist-grid">
+                            ${wishlist.map(p => `
+                                <div class="product-card" style="width: 150px;">
+                                    <img src="${p.image || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9IiNlZWUiLz48L3N2Zz4='}" alt="${p.name}" class="product-card-image">
+                                    <div class="product-card-body">
+                                        <h4 class="product-card-name">${p.name}</h4>
+                                        <p class="product-card-price">${store.formatPrice(p.price)}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="empty-statement">
+                            <button onclick="window.location.href='../index.html'" class="btn btn--secondary">Lanjut Berbelanja</button>
+                        </div>
+                        `
+                    }
+                </div>
+            `;
+        }
+
+        initWishlist();
+    </script>
+</body>
+</html>

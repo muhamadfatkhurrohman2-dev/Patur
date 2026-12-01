@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ikoni Pesanan - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="tracking"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initTracking() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Ikoni Pesanan</h1>
+                    <div class="tracking-page">
+                        <p>Masukkan ID pesanan untuk melacak status pengiriman Anda.</p>
+                        <form id="tracking-form">
+                            <div class="form-group">
+                                <label for="order-id">ID Pesanan</label>
+                                <input type="text" id="order-id" name="order-id" placeholder="#123456" required autocomplete="off">
+                            </div>
+                            <button type="submit" class="btn btn--primary">Cari Pesanan</button>
+                        </form>
+                        <div id="tracking-result" class="tracking-result hidden"></div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('tracking-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const orderId = document.getElementById('order-id').value.trim();
+                const resultEl = document.getElementById('tracking-result');
+
+                if (!orderId) return;
+
+                try {
+                    const orders = store.getOrders();
+                    const order = orders.find(o => o.id === orderId);
+
+                    if (order) {
+                        resultEl.innerHTML = `
+                            <div class="tracking-result-content">
+                                <div class="tracking-step ${order.status === 'delivered' ? 'completed' : ''}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M2 12h4M4.93 4.93l2.83 2.83a1 1 0 0 1 1.42 0l2.12-2.12a1 1 0 0 1 1.42 1.42L13.41 9l2.66 1.33a1 1 0 0 1-.13 1.71L15.41 12l2.66 1.33a1 1 0 0 1-.13 1.71L17.41 15l-2.12 2.12a1 1 0 0 1-1.42 0l-2.83-2.83a1 1 0 0 1 0-1.42z"/></svg>
+                                    <span>Dikemas</span>
+                                </div>
+                                <div class="tracking-step ${order.status === 'shipped' ? 'completed' : ''}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M2 12h4M4.93 4.93l2.83 2.83a1 1 0 0 1 1.42 0l2.12-2.12a1 1 0 0 1 1.42 1.42L13.41 9l2.66 1.33a1 1 0 0 1-.13 1.71L15.41 12l2.66 1.33a1 1 0 0 1-.13 1.71L17.41 15l-2.12 2.12a1 1 0 0 1-1.42 0l-2.83-2.83a1 1 0 0 1 0-1.42z"/></svg>
+                                    <span>Dikirim</span>
+                                </div>
+                                <div class="tracking-step ${order.status === 'delivered' ? 'completed' : ''}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M2 12h4M4.93 4.93l2.83 2.83a1 1 0 0 1 1.42 0l2.12-2.12a1 1 0 0 1 1.42 1.42L13.41 9l2.66 1.33a1 1 0 0 1-.13 1.71L15.41 12l2.66 1.33a1 1 0 0 1-.13 1.71L17.41 15l-2.12 2.12a1 1 0 0 1-1.42 0l-2.83-2.83a1 1 0 0 1 0-1.42z"/></svg>
+                                    <span>Diterima</span>
+                                </div>
+                                <div class="tracking-step ${order.status === 'delivered' ? 'completed' : ''}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="m8 12 4 4L16 12"/></svg>
+                                    <span>Diterima</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        resultEl.innerHTML = `
+                            <div class="tracking-result-content error">
+                                <p>Pesanan dengan ID ${orderId} tidak ditemukan.</p>
+                            </div>
+                        `;
+                    }
+                } catch (err) {
+                    resultEl.innerHTML = `
+                        <div class="tracking-result-content error">
+                            <p>Terjadi kesalahan saat mencari pesanan.</p>
+                        </div>
+                    `;
+                }
+
+                resultEl.classList.remove('hidden');
+                document.getElementById('tracking-form').reset();
+            });
+        }
+
+        initTracking();
+    </script>
+</body>
+</html>

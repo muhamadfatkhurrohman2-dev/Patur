@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="cart"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+        import { toast } from '../js/components/Toast.js';
+        import { productCard } from '../js/components/ProductCard.js';
+
+        async function initCartPage() {
+            await store.initialize();
+            renderCart();
+            updateCartSummary();
+        }
+
+        function renderCart() {
+            const cart = store.getCart();
+            const container = document.getElementById('cart-items-container');
+
+            if (!container) return;
+
+            if (!cart || cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 80px; height: 80px; margin-bottom: 1rem; opacity: 0.5;">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <path d="M16 10a4 4 0 0 1-8 0"/>
+                        </svg>
+                        <h2>Keranjang Kosong</h2>
+                        <p>Anda belum menambahkan produk apapun</p>
+                        <a href="../index.html" class="btn btn--primary">Mulai Belanja</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="cart-table-wrapper">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th>Harga</th>
+                                <th>Kuantitas</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${cart.map(item => `
+                                <tr data-id="${item.id}">
+                                    <td>
+                                        <div class="cart-product">
+                                            <img src="${item.image || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9IiNlZWUiLz48L3N2Zz4='}"
+                                                 alt="${item.name}" class="cart-product-image" width="80" height="80">
+                                            <div class="cart-product-info">
+                                                <h4>${item.name}</h4>
+                                                ${item.variant ? `<span class="cart-variant">${item.variant}</span>` : ''}
+                                                <button type="button" class="btn-link remove-item" data-id="${item.id}">Hapus</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>${store.formatPrice(item.price)}</td>
+                                    <td>
+                                        <div class="quantity-selector">
+                                            <button type="button" class="qty-btn" data-action="decrease" data-id="${item.id}" ${item.quantity <= 1 ? 'disabled' : ''}>-</button>
+                                            <input type="number" class="qty-input" value="${item.quantity}" min="1" max="${item.stock || 99}" data-id="${item.id}" aria-label="Kuantitas ${item.name}">
+                                            <button type="button" class="qty-btn" data-action="increase" data-id="${item.id}" ${item.quantity >= (item.stock || 99) ? 'disabled' : ''}>+</button>
+                                        </div>
+                                    </td>
+                                    <td class="cart-item-total">${store.formatPrice(item.price * item.quantity)}</td>
+                                    <td>
+                                        <button type="button" class="icon-btn remove-btn" data-id="${item.id}" aria-label="Hapus ${item.name}">
+                                            <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cart-promocode">
+                    <h3>Kode Promo</h3>
+                    <div class="promo-input-group">
+                        <input type="text" id="promo-code" placeholder="Masukkan kode promo" aria-label="Kode promo">
+                        <button type="button" class="btn btn--secondary" id="apply-promo">Terapkan</button>
+                    </div>
+                    <p class="promo-message" id="promo-message"></p>
+                </div>
+            `;
+
+            bindCartEvents();
+        }
+
+        function bindCartEvents() {
+            const container = document.getElementById('cart-items-container');
+            if (!container) return;
+
+            container.addEventListener('click', async (e) => {
+                const removeBtn = e.target.closest('.remove-item, .remove-btn');
+                if (removeBtn) {
+                    const id = removeBtn.dataset.id;
+                    store.removeFromCart(id);
+                    toast.success('Produk dihapus dari keranjang');
+                    renderCart();
+                    updateCartSummary();
+                    return;
+                }
+
+                const qtyBtn = e.target.closest('.qty-btn');
+                if (qtyBtn) {
+                    const id = qtyBtn.dataset.id;
+                    const action = qtyBtn.dataset.action;
+                    const cart = store.getCart();
+                    const item = cart.find(i => i.id === id);
+                    if (item) {
+                        const newQty = action === 'increase' ? item.quantity + 1 : item.quantity - 1;
+                        if (newQty >= 1 && newQty <= (item.stock || 99)) {
+                            store.updateCartQuantity(id, newQty);
+                            renderCart();
+                            updateCartSummary();
+                        }
+                    }
+                }
+            });
+
+            container.addEventListener('change', async (e) => {
+                if (e.target.classList.contains('qty-input')) {
+                    const id = e.target.dataset.id;
+                    const newQty = parseInt(e.target.value, 10);
+                    const cart = store.getCart();
+                    const item = cart.find(i => i.id === id);
+                    if (item && newQty >= 1 && newQty <= (item.stock || 99)) {
+                        store.updateCartQuantity(id, newQty);
+                        renderCart();
+                        updateCartSummary();
+                    } else {
+                        renderCart();
+                    }
+                }
+            });
+
+            const applyPromoBtn = document.getElementById('apply-promo');
+            if (applyPromoBtn) {
+                applyPromoBtn.addEventListener('click', () => {
+                    const code = document.getElementById('promo-code').value.trim().toUpperCase();
+                    const result = store.applyVoucher(code);
+                    const msgEl = document.getElementById('promo-message');
+                    if (result.success) {
+                        msgEl.textContent = result.message;
+                        msgEl.className = 'promo-message success';
+                        updateCartSummary();
+                    } else {
+                        msgEl.textContent = result.message;
+                        msgEl.className = 'promo-message error';
+                    }
+                });
+            }
+        }
+
+        function updateCartSummary() {
+            const summaryEl = document.getElementById('cart-summary');
+            if (!summaryEl) return;
+
+            const cart = store.getCart();
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const shipping = subtotal > 500000 ? 0 : 25000;
+            const appliedVoucher = store.getAppliedVoucher();
+            const discount = appliedVoucher ? (appliedVoucher.type === 'percent' ? subtotal * appliedVoucher.value / 100 : appliedVoucher.value) : 0;
+            const total = subtotal + shipping - discount;
+
+            summaryEl.innerHTML = `
+                <div class="cart-summary-card">
+                    <h3>Ringkasan Pesanan</h3>
+                    <div class="summary-row">
+                        <span>Subtotal (${cart.length} item)</span>
+                        <span>${store.formatPrice(subtotal)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Pengiriman</span>
+                        <span>${shipping === 0 ? 'Gratis' : store.formatPrice(shipping)}</span>
+                    </div>
+                    ${appliedVoucher ? `
+                        <div class="summary-row discount">
+                            <span>Diskon (${appliedVoucher.code})</span>
+                            <span>-${store.formatPrice(discount)}</span>
+                        </div>
+                    ` : ''}
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span>${store.formatPrice(total)}</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn--primary btn--full btn--lg">Lanjut ke Checkout</a>
+                    <p class="continue-shopping"><a href="../index.html">← Lanjut Belanja</a></p>
+                </div>
+            `;
+        }
+
+        initCartPage();
+    </script>
+</body>
+</html>

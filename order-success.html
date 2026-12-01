@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan Berhasil - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="order-success"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initOrderSuccess() {
+            await store.initialize();
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('id');
+
+            document.body.innerHTML = `
+                <div class="container order-success-page">
+                    <div class="order-success-card">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="80" height="80" margin="auto bottom-4" style="color: var(--color-success);">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 7l10 5 10-5"/>
+                        </svg>
+                        <h2>Terima Kasih!</h2>
+                        <p>Pesanan Anda telah berhasil kami terima.</p>
+                        <div class="order-details">
+                            <p><strong>ID Pesanan:</strong> ${orderId || '#XXXX-XXXX'}</p>
+                            <p><strong>Total Bayar:</strong> ${store.formatPrice(store.getCart().reduce((sum, item) => sum + item.price * item.quantity, 0))}</p>
+                        </div>
+                        <button onclick="window.location.href='../index.html'" class="btn btn--primary">Lanjut Belanja</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        initOrderSuccess();
+    </script>
+</body>
+</html>

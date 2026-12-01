@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aksesibilitas - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="accessibility"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initAccessibility() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Aksesibilitas</h1>
+                    <div class="accessibility-content">
+                        <h2>Komitmen Kami</h2>
+                        <p>Fatur Store berkomitmen menyediakan pengalaman belanja yang inklusif dan dapat diakses oleh semua orang, termasuk penanganan disabilitas.</p>
+
+                        <h2>Fitur Aksesibilitas</h2>
+                        <ul>
+                            <li><strong>Dukungan Screen Reader:</strong> Semua elemen memiliki label yang jelas dan struktur semantik HTML.</li>
+                            <li><strong>Navigasi Keyboard:</strong> Semua fitur dapat diakses melalui tombol keyboard tanpa mouse.</li>
+                            <li><strong>Kontras Warna:</strong> Desain dengan kontras warna yang memadai untuk pembaca lemah.</li>
+                            <li><strong>Teks Alternatif:</strong> Semua gambar memiliki deskripsi yang sesuai.</li>
+                            <li><strong>Skala Teks:</strong> Pengguna dapat menskalakan teks hingga 200% tanpa kehilangan fungsi.</li>
+                        </ul>
+
+                        <h2>Pengecekan</h2>
+                        <p>Kami secara berkala menguji situs kami dengan alat bantu aksesibilitas dan umpan balik dari pengguna dengan disabilitas.</p>
+
+                        <h2>Bantuan</h2>
+                        <p>Jika Anda menghadapi kendala aksesibilitas, hubungi kami di help@faturstore.id.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        initAccessibility();
+    </script>
+</body>
+</html>

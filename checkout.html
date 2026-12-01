@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="checkout"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+        import { toast } from '../js/components/Toast.js';
+
+        async function initCheckoutPage() {
+            await store.initialize();
+            renderCheckout();
+        }
+
+        function renderCheckout() {
+            const cart = store.getCart();
+            const container = document.getElementById('checkout-container');
+
+            if (!container) return;
+
+            if (!cart || cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-checkout">
+                        <h2>Keranjang Kosong</h2>
+                        <p>Silakan tambahkan produk ke keranjang terlebih dahulu</p>
+                        <a href="../index.html" class="btn btn--primary">Mulai Belanja</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const shipping = subtotal > 500000 ? 0 : 25000;
+            const appliedVoucher = store.getAppliedVoucher();
+            const discount = appliedVoucher ? (appliedVoucher.type === 'percent' ? subtotal * appliedVoucher.value / 100 : appliedVoucher.value) : 0;
+            const total = subtotal + shipping - discount;
+
+            container.innerHTML = `
+                <div class="checkout-grid">
+                    <div class="checkout-main">
+                        <!-- Shipping Address -->
+                        <section class="checkout-section">
+                            <h2>Alamat Pengiriman</h2>
+                            <form id="shipping-form" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">Nama Depan *</label>
+                                        <input type="text" id="firstName" name="firstName" required autocomplete="shipping given-name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Nama Belakang *</label>
+                                        <input type="text" id="lastName" name="lastName" required autocomplete="shipping family-name">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" required autocomplete="shipping email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Nomor Telepon *</label>
+                                    <input type="tel" id="phone" name="phone" required autocomplete="shipping tel" placeholder="+62 8xx xxxx xxxx">
+                                </div>
+                                <div class="form-group">
+                                    <label for="address">Alamat Lengkap *</label>
+                                    <textarea id="address" name="address" required autocomplete="shipping street-address" rows="2" placeholder="Jalan, RT/RW, Kelurahan"></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city">Kota *</label>
+                                        <input type="text" id="city" name="city" required autocomplete="shipping address-level2">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="province">Provinsi *</label>
+                                        <select id="province" name="province" required autocomplete="shipping address-level1">
+                                            <option value="">Pilih Provinsi</option>
+                                            <option value="DKI Jakarta">DKI Jakarta</option>
+                                            <option value="Jawa Barat">Jawa Barat</option>
+                                            <option value="Jawa Tengah">Jawa Tengah</option>
+                                            <option value="Jawa Timur">Jawa Timur</option>
+                                            <option value="Banten">Banten</option>
+                                            <option value="Sumatera Utara">Sumatera Utara</option>
+                                            <option value="Sumatera Selatan">Sumatera Selatan</option>
+                                            <option value="Lainnya">Lainnya</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="postalCode">Kode Pos *</label>
+                                        <input type="text" id="postalCode" name="postalCode" required autocomplete="shipping postal-code" placeholder="12345">
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+
+                        <!-- Shipping Method -->
+                        <section class="checkout-section">
+                            <h2>Metode Pengiriman</h2>
+                            <div class="shipping-options" id="shipping-options"></div>
+                        </section>
+
+                        <!-- Payment Method -->
+                        <section class="checkout-section">
+                            <h2>Metode Pembayaran</h2>
+                            <div class="payment-options" id="payment-options"></div>
+                        </section>
+
+                        <button type="button" class="btn btn--primary btn--full btn--lg" id="place-order-btn">Pesan Sekarang</button>
+                    </div>
+
+                    <aside class="checkout-sidebar">
+                        <div class="order-summary-card">
+                            <h3>Ringkasan Pesanan</h3>
+                            <div class="order-items">
+                                ${cart.map(item => `
+                                    <div class="order-item">
+                                        <div class="order-item-image">
+                                            <img src="${item.image || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9IiNlZWUiLz48L3N2Zz4='}" alt="${item.name}" width="60" height="60">
+                                        </div>
+                                        <div class="order-item-info">
+                                            <h4>${item.name}</h4>
+                                            <span class="order-item-qty">${item.quantity} x ${store.formatPrice(item.price)}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="order-totals">
+                                <div class="summary-row">
+                                    <span>Subtotal (${cart.length} item)</span>
+                                    <span>${store.formatPrice(subtotal)}</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Pengiriman</span>
+                                    <span id="shipping-cost">${shipping === 0 ? 'Gratis' : store.formatPrice(shipping)}</span>
+                                </div>
+                                ${appliedVoucher ? `
+                                    <div class="summary-row discount">
+                                        <span>Diskon (${appliedVoucher.code})</span>
+                                        <span>-${store.formatPrice(discount)}</span>
+                                    </div>
+                                ` : ''}
+                                <div class="summary-row total">
+                                    <span>Total</span>
+                                    <span id="order-total">${store.formatPrice(total)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            `;
+
+            renderShippingOptions();
+            renderPaymentOptions();
+            bindCheckoutEvents();
+        }
+
+        function renderShippingOptions() {
+            const container = document.getElementById('shipping-options');
+            const shippingMethods = store.getShippingMethods();
+            const selectedShipping = store.getSelectedShipping();
+
+            if (!container) return;
+
+            container.innerHTML = shippingMethods.map(method => `
+                <label class="shipping-option ${method.id === selectedShipping ? 'selected' : ''}" data-id="${method.id}">
+                    <input type="radio" name="shipping" value="${method.id}" ${method.id === selectedShipping ? 'checked' : ''}>
+                    <div class="shipping-option-content">
+                        <div class="shipping-option-main">
+                            <span class="shipping-option-name">${method.name}</span>
+                            <span class="shipping-option-time">${method.estimatedDays} hari</span>
+                        </div>
+                        <div class="shipping-option-price">
+                            ${method.price === 0 ? 'Gratis' : store.formatPrice(method.price)}
+                        </div>
+                        <p class="shipping-option-desc">${method.description}</p>
+                    </div>
+                </label>
+            `).join('');
+        }
+
+        function renderPaymentOptions() {
+            const container = document.getElementById('payment-options');
+            const paymentMethods = [
+                { id: 'bank_transfer', name: 'Transfer Bank', icon: 'icon-bank', desc: 'BCA, Mandiri, BNI, BRI' },
+                { id: 'e_wallet', name: 'E-Wallet', icon: 'icon-wallet', desc: 'GoPay, OVO, DANA, ShopeePay' },
+                { id: 'credit_card', name: 'Kartu Kredit', icon: 'icon-credit-card', desc: 'Visa, Mastercard, JCB' },
+                { id: 'va', name: 'Virtual Account', icon: 'icon-va', desc: 'Permata VA, BCA VA, BNI VA' },
+                { id: 'cod', name: 'Bayar di Tempat (COD)', icon: 'icon-cash', desc: 'Bayar saat barang sampai' }
+            ];
+            const selectedPayment = store.getSelectedPayment();
+
+            if (!container) return;
+
+            container.innerHTML = paymentMethods.map(method => `
+                <label class="payment-option ${method.id === selectedPayment ? 'selected' : ''}" data-id="${method.id}">
+                    <input type="radio" name="payment" value="${method.id}" ${method.id === selectedPayment ? 'checked' : ''}>
+                    <div class="payment-option-content">
+                        <svg class="payment-icon" aria-hidden="true"><use href="#${method.icon}"></use></svg>
+                        <div class="payment-option-info">
+                            <span class="payment-option-name">${method.name}</span>
+                            <span class="payment-option-desc">${method.desc}</span>
+                        </div>
+                    </div>
+                </label>
+            `).join('');
+        }
+
+        function bindCheckoutEvents() {
+            const container = document.getElementById('checkout-container');
+            if (!container) return;
+
+            // Shipping selection
+            container.addEventListener('change', (e) => {
+                if (e.target.name === 'shipping') {
+                    store.setSelectedShipping(e.target.value);
+                    renderShippingOptions();
+                    renderCheckout(); // re-render to update totals
+                }
+                if (e.target.name === 'payment') {
+                    store.setSelectedPayment(e.target.value);
+                    renderPaymentOptions();
+                }
+            });
+
+            // Form submission
+            const placeOrderBtn = document.getElementById('place-order-btn');
+            if (placeOrderBtn) {
+                placeOrderBtn.addEventListener('click', async () => {
+                    const form = document.getElementById('shipping-form');
+                    if (!form.checkValidity()) {
+                        form.reportValidity();
+                        return;
+                    }
+
+                    const formData = new FormData(form);
+                    const shippingAddress = {
+                        firstName: formData.get('firstName'),
+                        lastName: formData.get('lastName'),
+                        email: formData.get('email'),
+                        phone: formData.get('phone'),
+                        address: formData.get('address'),
+                        city: formData.get('city'),
+                        province: formData.get('province'),
+                        postalCode: formData.get('postalCode')
+                    };
+
+                    const shipping = store.getSelectedShipping();
+                    const payment = store.getSelectedPayment();
+
+                    if (!shipping) {
+                        toast.error('Silakan pilih metode pengiriman');
+                        return;
+                    }
+
+                    if (!payment) {
+                        toast.error('Silakan pilih metode pembayaran');
+                        return;
+                    }
+
+                    try {
+                        const order = store.createOrder({
+                            shippingAddress,
+                            shippingMethod: shipping,
+                            paymentMethod: payment,
+                            appliedVoucher: store.getAppliedVoucher()
+                        });
+
+                        toast.success('Pesanan berhasil dibuat!');
+                        store.clearCart();
+                        store.clearAppliedVoucher();
+                        setTimeout(() => {
+                            window.location.href = `order-success.html?id=${order.id}`;
+                        }, 1500);
+                    } catch (err) {
+                        toast.error('Gagal membuat pesanan: ' + err.message);
+                    }
+                });
+            }
+        }
+
+        initCheckoutPage();
+    </script>
+</body>
+</html>

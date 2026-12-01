@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="profile"></div>
+    <div class="container">
+        <h1>Profil Saya</h1>
+        <div id="profile-content">
+            <p>Memuat profil...</p>
+        </div>
+    </div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initProfile() {
+            await store.initialize();
+            const user = store.getCurrentUser();
+
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('profile-content').innerHTML = `
+                <div class="profile-card">
+                    <p><strong>Nama:</strong> ${user.firstName} ${user.lastName}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Telepon:</strong> ${user.phone || '-'}</p>
+                </div>
+            `;
+        }
+
+        initProfile();
+    </script>
+</body>
+</html>

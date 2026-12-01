@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Produk - Admin Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo"><a href="../index.html">Fatur Store</a></div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="dashboard-products.html" class="nav-item active">Produk</a>
+                <a href="dashboard-orders.html" class="nav-item">Pesanan</a>
+                <a href="dashboard-vouchers.html" class="nav-item">Voucher</a>
+                <a href="dashboard-shipping.html" class="nav-item">Pengiriman</a>
+                <a href="dashboard-promos.html" class="nav-item">Promo</a>
+            </nav>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <h1>Kelola Produk</h1>
+                <button class="btn btn--primary" id="add-product-btn">Tambah Produk</button>
+            </header>
+            <div class="dashboard-content">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-list"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+        import { api } from '../js/api.js';
+
+        async function renderProducts() {
+            await store.initialize();
+            const response = await api.products.getAll();
+            const products = response.data;
+            const list = document.getElementById('product-list');
+
+            list.innerHTML = products.map(p => `
+                <tr>
+                    <td>${p.name}</td>
+                    <td>${store.formatPrice(p.price)}</td>
+                    <td>${p.stock}</td>
+                    <td>
+                        <button class="btn-link">Edit</button>
+                        <button class="btn-link text-danger">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>

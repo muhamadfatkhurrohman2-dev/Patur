@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karir - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="careers"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initCareers() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Karir</h1>
+                    <div class="careers-grid">
+                        <div class="career-item">
+                            <h3>Software Engineer</h3>
+                            <p>Bergabung dengan tim teknologi kami dan bangun fitur terbaik untuk pelanggan kami.</p>
+                            <ul>
+                                <li>Gaji kompetitif</li>
+                                <li>Work from home fleksibel</li>
+                                <li>Oportunitas belajar terus-menerus</li>
+                            </ul>
+                            <button class="btn btn--primary btn--sm">Lamaran</button>
+                        </div>
+                        <div class="career-item">
+                            <h3>Customer Success</h3>
+                            <p>Bantu pelanggan kami mendapatkan pengalaman terbaik dengan produk kami.</p>
+                            <ul>
+                                <li>Gaji kompetitif</li>
+                                <li>Training pelatihan terstruktur</li>
+                                <li>Oportunitas karier</li>
+                            </ul>
+                            <button class="btn btn--primary btn--sm">Lamaran</button>
+                        </div>
+                        <div class="career-item">
+                            <h3>Designer UI/UX</h3>
+                            <p>Menciptakan desain yang indah dan user-friendly untuk platform kami.</p>
+                            <ul>
+                                <li>Gaji kompetitif</li>
+                                <li>Alat desain lengkap</li>
+                                <li>Kreativitas terlepas</li>
+                            </ul>
+                            <button class="btn btn--primary btn--sm">Lamaran</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        initCareers();
+    </script>
+</body>
+</html>

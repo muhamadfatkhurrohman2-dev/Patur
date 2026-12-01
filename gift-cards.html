@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Hadiah - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="gift-cards"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initGiftCards() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Kartu Hadiah</h1>
+                    <div class="gift-cards-grid">
+                        <div class="gift-card-item">
+                            <div class="gift-card-preview">
+                                <svg viewBox="0 0 200 250" fill="none" style="width: 100%; height: auto;">
+                                    <rect width="200" height="250" rx="15" fill="var(--color-primary-light)"/>
+                                    <polygon points="100,20 180,230 20,230" fill="var(--color-primary)"/>
+                                    <text x="100" y="130" text-anchor="middle" fill="white" font-size="16" font-family="system-ui">Kartu Hadiah</text>
+                                    <text x="100" y="160" text-anchor="middle" fill="white" font-size="14" font-family="system-ui">Nilai Rp 50.000</text>
+                                </svg>
+                            </div>
+                            <div class="gift-card-details">
+                                <h3>Kartu Hadiah Rp 50.000</h3>
+                                <p>Bisa digunakan untuk pembelian di Fatur Store</p>
+                                <p class="price">Rp 50.000</p>
+                                <button class="btn btn--primary btn--sm">Beli Sekarang</button>
+                            </div>
+                        </div>
+                        <div class="gift-card-item">
+                            <div class="gift-card-preview">
+                                <svg viewBox="0 0 200 250" fill="none" style="width: 100%; height: auto;">
+                                    <rect width="200" height="250" rx="15" fill="var(--color-primary-light)"/>
+                                    <polygon points="100,20 180,230 20,230" fill="var(--color-primary)"/>
+                                    <text x="100" y="130" text-anchor="middle" fill="white" font-size="16" font-family="system-ui">Kartu Hadiah</text>
+                                    <text x="100" y="160" text-anchor="middle" fill="white" font-size="14" font-family="system-ui">Nilai Rp 100.000</text>
+                                </svg>
+                            </div>
+                            <div class="gift-card-details">
+                                <h3>Kartu Hadiah Rp 100.000</h3>
+                                <p>Bisa digunakan untuk pembelian di Fatur Store</p>
+                                <p class="price">Rp 100.000</p>
+                                <button class="btn btn--primary btn--sm">Beli Sekarang</button>
+                            </div>
+                        </div>
+                        <div class="gift-card-item">
+                            <div class="gift-card-preview">
+                                <svg viewBox="0 0 200 250" fill="none" style="width: 100%; height: auto;">
+                                    <rect width="200" height="250" rx="15" fill="var(--color-primary-light)"/>
+                                    <polygon points="100,20 180,230 20,230" fill="var(--color-primary)"/>
+                                    <text x="100" y="130" text-anchor="middle" fill="white" font-size="16" font-family="system-ui">Kartu Hadiah</text>
+                                    <text x="100" y="160" text-anchor="middle" fill="white" font-size="14" font-family="system-ui">Nilai Rp 200.000</text>
+                                </svg>
+                            </div>
+                            <div class="gift-card-details">
+                                <h3>Kartu Hadiah Rp 200.000</h3>
+                                <p>Bisa digunakan untuk pembelian di Fatur Store</p>
+                                <p class="price">Rp 200.000</p>
+                                <button class="btn btn--primary btn--sm">Beli Sekarang</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        initGiftCards();
+    </script>
+</body>
+</html>

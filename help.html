@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bantuan - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="help"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initHelp() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Bantuan</h1>
+                    <div class="help-category">
+                        <h2>Pertanyaan Paling Sering</h2>
+                        <div class="faq-item">
+                            <button class="faq-question">Bagaimana cara membeli?</button>
+                            <div class="faq-answer">
+                                <p>Beli produk dengan menambahkannya ke keranjang, lalu lanjut ke checkout dan masukkan alamat pengiriman serta metode pembayaran.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Berapa lama pengiriman?</button>
+                            <div class="faq-answer">
+                                <p>Pengiriman biasanya 3-7 hari kerja tergantung metode yang dipilih. Pesanan di atas Rp 500.000 mendapat pengiriman gratis.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Bagaimana cara mengembalikan produk?</button>
+                            <div class="faq-answer">
+                                <p>Anda dapat mengembalikan produk dalam 7 hari setelah diterima. Harap kontak layanan pelanggan kami untuk proses pengembalian.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="help-links">
+                        <h2>Kontak Kami</h2>
+                        <p>Jika pertanyaan Anda tidak dijawab di atas, hubungi kami melalui:</p>
+                        <ul>
+                            <li>Email: help@faturstore.id</li>
+                            <li>Telepon: 0800-123-4567</li>
+                            <li>Jam: Senin-Jumat, 09:00-18:00 WIB</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        initHelp();
+    </script>
+</body>
+</html>

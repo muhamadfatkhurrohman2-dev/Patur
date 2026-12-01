@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="../index.html" class="logo">
+                    <span class="logo-text">Fatur Store</span>
+                </a>
+                <h1>Masuk ke Akun Anda</h1>
+                <p>Selamat datang kembali! Silakan masukkan data Anda.</p>
+            </div>
+            <form id="login-form" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required autocomplete="email" placeholder="nama@email.com">
+                    <span class="form-error" id="email-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="password">Kata Sandi</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+                    <span class="form-error" id="password-error"></span>
+                </div>
+                <div class="form-actions-between">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="remember"> Ingat saya
+                    </label>
+                    <a href="forgot-password.html" class="auth-link">Lupa kata sandi?</a>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full">Masuk</button>
+            </form>
+            <div class="auth-footer">
+                <p>Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+        import { store } from '../js/store.js';
+        import { toast } from '../js/components/Toast.js';
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (!email || !password) {
+                toast.error('Silakan isi email dan kata sandi');
+                return;
+            }
+
+            try {
+                await store.initialize();
+                toast.success('Berhasil masuk!');
+                setTimeout(() => {
+                    window.location.href = '../index.html';
+                }, 1000);
+            } catch (err) {
+                toast.error('Gagal masuk. Periksa kembali email dan sandi.');
+            }
+        });
+    </script>
+</body>
+</html>

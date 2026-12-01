@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo">
+                <a href="../index.html">Fatur Store</a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">Dashboard</a>
+                <a href="dashboard-products.html" class="nav-item">Produk</a>
+                <a href="dashboard-orders.html" class="nav-item">Pesanan</a>
+                <a href="dashboard-vouchers.html" class="nav-item">Voucher</a>
+                <a href="dashboard-shipping.html" class="nav-item">Pengiriman</a>
+                <a href="dashboard-promos.html" class="nav-item">Promo</a>
+            </nav>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <h1>Dashboard Admin</h1>
+                <div class="user-menu">Admin</div>
+            </header>
+            <div id="dashboard-content" class="dashboard-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Pendapatan</h3>
+                        <p id="stat-revenue">Rp 0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Pesanan</h3>
+                        <p id="stat-orders">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Produk Aktif</h3>
+                        <p id="stat-products">0</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initDashboard() {
+            await store.initialize();
+
+            // Simulating fetching dashboard stats
+            const orders = store.getOrders();
+            const products = await store.getProducts(); // Assume it returns array or promise
+            const productList = Array.isArray(products) ? products : (products.data || []);
+
+            const revenue = orders.reduce((sum, order) => sum + (order.total || 0), 0);
+
+            document.getElementById('stat-revenue').textContent = store.formatPrice(revenue);
+            document.getElementById('stat-orders').textContent = orders.length;
+            document.getElementById('stat-products').textContent = productList.length;
+        }
+
+        initDashboard();
+    </script>
+</body>
+</html>

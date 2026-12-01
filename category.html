@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="category"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+        import { api } from '../js/api.js';
+        import { productCard } from '../js/components/ProductCard.js';
+        import { toast } from '../js/components/Toast.js';
+
+        async function initCategoryPage() {
+            await store.initialize();
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryId = urlParams.get('id');
+            const searchQuery = urlParams.get('search');
+
+            if (!categoryId && !searchQuery) {
+                window.location.href = '../index.html';
+                return;
+            }
+
+            renderCategory(categoryId, searchQuery);
+        }
+
+        async function renderCategory(categoryId, searchQuery) {
+            const container = document.getElementById('category-container');
+            if (!container) return;
+
+            // Show loading state
+            container.innerHTML = '<div class="loading-state"><div class="spinner"></div><p>Memuat produk...</p></div>';
+
+            let products = [];
+            let category = null;
+
+            try {
+                if (searchQuery) {
+                    const response = await api.products.search(searchQuery);
+                    products = response.data;
+                    document.title = `Hasil pencarian: "${searchQuery}" - Fatur Store`;
+                } else if (categoryId) {
+                    const response = await api.products.getByCategory(categoryId);
+                    products = response.data;
+                    category = store.getCategory(categoryId);
+                    document.title = `${category?.name || categoryId} - Fatur Store`;
+                }
+            } catch (err) {
+                console.error('Failed to load products:', err);
+                container.innerHTML = `
+                    <div class="error-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 64px; height: 64px; margin-bottom: 1rem; opacity: 0.5;">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <h2>Gagal Memuat Produk</h2>
+                        <p>Terjadi kesalahan saat memuat data. Silakan coba lagi.</p>
+                        <button class="btn btn--primary" onclick="location.reload()">Coba Lagi</button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Render category header
+            let headerHtml = '';
+            if (category) {
+                headerHtml = `
+                    <header class="category-header">
+                        <div class="container">
+                            <nav class="breadcrumb" aria-label="Breadcrumb">
+                                <ol class="breadcrumb-list">
+                                    <li><a href="../index.html">Beranda</a></li>
+                                    <li><a href="products.html">Produk</a></li>
+                                    <li aria-current="page">${category.name}</li>
+                                </ol>
+                            </nav>
+                            <h1>${category.name}</h1>
+                            ${category.description ? `<p>${category.description}</p>` : ''}
+                        </div>
+                    </header>
+                `;
+            } else if (searchQuery) {
+                headerHtml = `
+                    <header class="category-header">
+                        <div class="container">
+                            <nav class="breadcrumb" aria-label="Breadcrumb">
+                                <ol class="breadcrumb-list">
+                                    <li><a href="../index.html">Beranda</a></li>
+                                    <li aria-current="page">Pencarian: "${searchQuery}"</li>
+                                </ol>
+                            </nav>
+                            <h1>Hasil Pencarian: <span>"${searchQuery}"</span></h1>
+                            <p>${products.length} produk ditemukan</p>
+                        </div>
+                    </header>
+                `;
+            }
+
+            // Render filter sidebar and product grid
+            container.innerHTML = `
+                ${headerHtml}
+                <div class="category-page">
+                    <div class="container">
+                        <div class="category-layout">
+                            <aside class="category-sidebar" id="category-sidebar">
+                                <div class="sidebar-section">
+                                    <h3>Kategori</h3>
+                                    <ul class="category-filter-list" id="category-filter-list"></ul>
+                                </div>
+                                <div class="sidebar-section">
+                                    <h3>Harga</h3>
+                                    <div class="price-filter">
+                                        <div class="price-inputs">
+                                            <label>
+                                                <span>Min</span>
+                                                <input type="number" id="price-min" placeholder="0" min="0" step="1000">
+                                            </label>
+                                            <label>
+                                                <span>Max</span>
+                                                <input type="number" id="price-max" placeholder="Max" min="0" step="1000">
+                                            </label>
+                                        </div>
+                                        <div class="price-range">
+                                            <input type="range" id="price-range-min" min="0" max="10000000" value="0" step="100000">
+                                            <input type="range" id="price-range-max" min="0" max="10000000" value="10000000" step="100000">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="sidebar-section">
+                                    <h3>Brand</h3>
+                                    <ul class="brand-filter-list" id="brand-filter-list"></ul>
+                                </div>
+                                <div class="sidebar-section">
+                                    <h3>Rating</h3>
+                                    <ul class="rating-filter-list">
+                                        ${[4, 3, 2, 1].map(star => `
+                                            <li>
+                                                <label>
+                                                    <input type="checkbox" name="rating" value="${star}">
+                                                    <span>${'★'.repeat(star)} ${star}+</span>
+                                                </label>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                                <div class="sidebar-section">
+                                    <h3>Ketersediaan</h3>
+                                    <ul class="availability-filter-list">
+                                        <li>
+                                            <label>
+                                                <input type="checkbox" name="inStock" value="true">
+                                                <span>Stok Tersedia</span>
+                                            </label>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </aside>
+
+                            <main class="category-main">
+                                <div class="category-toolbar">
+                                    <div class="toolbar-left">
+                                        <span class="results-count" id="results-count">${products.length} produk</span>
+                                    </div>
+                                    <div class="toolbar-right">
+                                        <label for="sort-select" class="sr-only">Urutkan</label>
+                                        <select id="sort-select" class="sort-select">
+                                            <option value="relevance">Relevansi</option>
+                                            <option value="price-asc">Harga Terendah</option>
+                                            <option value="price-desc">Harga Tertinggi</option>
+                                            <option value="newest">Terbaru</option>
+                                            <option value="best-selling">Terlaris</option>
+                                            <option value="rating">Rating Tertinggi</option>
+                                        </select>
+                                        <div class="view-toggle">
+                                            <button type="button" class="view-btn active" data-view="grid" aria-label="Tampilan Grid"><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg></button>
+                                            <button type="button" class="view-btn" data-view="list" aria-label="Tampilan List"><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="product-grid" id="product-grid" data-view="grid">
+                                    ${products.map(product => productCard.render(product, { variant: 'default' })).join('')}
+                                </div>
+
+                                <div class="pagination" id="pagination"></div>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            renderFilters(categoryId);
+            bindCategoryEvents(products, categoryId, searchQuery);
+            renderPagination(products);
+        }
+
+        function renderFilters(currentCategoryId) {
+            const categories = store.getCategories();
+            const brands = store.getBrands();
+
+            const catList = document.getElementById('category-filter-list');
+            if (catList) {
+                catList.innerHTML = categories.map(cat => `
+                    <li>
+                        <label>
+                            <input type="checkbox" name="category" value="${cat.id}" ${cat.id === currentCategoryId ? 'checked' : ''}>
+                            <span>${cat.name} (${cat.productCount || 0})</span>
+                        </label>
+                    </li>
+                `).join('');
+            }
+
+            const brandList = document.getElementById('brand-filter-list');
+            if (brandList) {
+                brandList.innerHTML = brands.map(brand => `
+                    <li>
+                        <label>
+                            <input type="checkbox" name="brand" value="${brand.id}">
+                            <span>${brand.name}</span>
+                        </label>
+                    </li>
+                `).join('');
+            }
+        }
+
+        function bindCategoryEvents(initialProducts, categoryId, searchQuery) {
+            const container = document.getElementById('category-container');
+            if (!container) return;
+
+            let products = [...initialProducts];
+            let currentView = 'grid';
+            let currentSort = 'relevance';
+            let currentPage = 1;
+            const itemsPerPage = 12;
+
+            const grid = document.getElementById('product-grid');
+            const resultsCount = document.getElementById('results-count');
+
+            // Sort
+            const sortSelect = document.getElementById('sort-select');
+            if (sortSelect) {
+                sortSelect.addEventListener('change', () => {
+                    currentSort = sortSelect.value;
+                    products = sortProducts([...initialProducts], currentSort);
+                    currentPage = 1;
+                    renderProducts();
+                });
+            }
+
+            // View toggle
+            container.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentView = btn.dataset.view;
+                    container.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    if (grid) grid.dataset.view = currentView;
+                });
+            });
+
+            // Category filter
+            container.addEventListener('change', (e) => {
+                if (e.target.name === 'category' || e.target.name === 'brand' || e.target.name === 'rating' || e.target.name === 'inStock') {
+                    applyFilters();
+                }
+            });
+
+            // Price filter
+            const priceMin = document.getElementById('price-min');
+            const priceMax = document.getElementById('price-max');
+            const priceRangeMin = document.getElementById('price-range-min');
+            const priceRangeMax = document.getElementById('price-range-max');
+
+            [priceMin, priceMax].forEach(input => {
+                if (input) {
+                    input.addEventListener('change', () => {
+                        if (priceMin && priceRangeMin) priceRangeMin.value = priceMin.value || 0;
+                        if (priceMax && priceRangeMax) priceRangeMax.value = priceMax.value || 10000000;
+                        applyFilters();
+                    });
+                }
+            });
+
+            [priceRangeMin, priceRangeMax].forEach(input => {
+                if (input) {
+                    input.addEventListener('input', () => {
+                        if (priceRangeMin && priceMin) priceMin.value = priceRangeMin.value;
+                        if (priceRangeMax && priceMax) priceMax.value = priceRangeMax.value;
+                    });
+                    input.addEventListener('change', applyFilters);
+                }
+            });
+
+            function applyFilters() {
+                const selectedCategories = Array.from(container.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+                const selectedBrands = Array.from(container.querySelectorAll('input[name="brand"]:checked')).map(cb => cb.value);
+                const selectedRatings = Array.from(container.querySelectorAll('input[name="rating"]:checked')).map(cb => parseInt(cb.value));
+                const inStockOnly = container.querySelector('input[name="inStock"]:checked');
+                const minPrice = priceMin ? parseFloat(priceMin.value) || 0 : 0;
+                const maxPrice = priceMax ? parseFloat(priceMax.value) || Infinity : Infinity;
+
+                products = initialProducts.filter(product => {
+                    if (selectedCategories.length && !selectedCategories.includes(product.category)) return false;
+                    if (selectedBrands.length && !selectedBrands.includes(product.brand)) return false;
+                    if (selectedRatings.length && !selectedRatings.some(r => (product.rating || 0) >= r)) return false;
+                    if (inStockOnly && (!product.stock || product.stock <= 0)) return false;
+                    if (product.price < minPrice || product.price > maxPrice) return false;
+                    return true;
+                });
+
+                currentPage = 1;
+                renderProducts();
+            }
+
+            function renderProducts() {
+                if (!grid || !resultsCount) return;
+
+                const start = (currentPage - 1) * itemsPerPage;
+                const end = start + itemsPerPage;
+                const pageProducts = products.slice(start, end);
+
+                grid.innerHTML = pageProducts.map(product => productCard.render(product, { variant: currentView === 'list' ? 'horizontal' : 'default' })).join('');
+                resultsCount.textContent = `${products.length} produk`;
+                renderPagination(products);
+            }
+
+            function renderPagination(products) {
+                const pagination = document.getElementById('pagination');
+                if (!pagination) return;
+
+                const totalPages = Math.ceil(products.length / itemsPerPage);
+                if (totalPages <= 1) {
+                    pagination.innerHTML = '';
+                    return;
+                }
+
+                let html = '';
+                if (currentPage > 1) {
+                    html += `<button class="page-btn" data-page="${currentPage - 1}" aria-label="Sebelumnya"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>`;
+                }
+
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+                        html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}" ${i === currentPage ? 'aria-current="page"' : ''}>${i}</button>`;
+                    } else if (i === currentPage - 3 || i === currentPage + 3) {
+                        html += `<span class="page-ellipsis">…</span>`;
+                    }
+                }
+
+                if (currentPage < totalPages) {
+                    html += `<button class="page-btn" data-page="${currentPage + 1}" aria-label="Selanjutnya"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>`;
+                }
+
+                pagination.innerHTML = html;
+
+                pagination.querySelectorAll('.page-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentPage = parseInt(btn.dataset.page);
+                        renderProducts();
+                        window.scrollTo({ top: grid.offsetTop - 100, behavior: 'smooth' });
+                    });
+                });
+            }
+
+            // Initial render
+            renderProducts();
+        }
+
+        function sortProducts(products, sortBy) {
+            switch (sortBy) {
+                case 'price-asc':
+                    return products.sort((a, b) => a.price - b.price);
+                case 'price-desc':
+                    return products.sort((a, b) => b.price - a.price);
+                case 'newest':
+                    return products.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+                case 'best-selling':
+                    return products.sort((a, b) => (b.soldCount || 0) - (a.soldCount || 0));
+                case 'rating':
+                    return products.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+                default:
+                    return products;
+            }
+        }
+
+        function renderPagination(products) {
+            const pagination = document.getElementById('pagination');
+            if (!pagination) return;
+
+            const itemsPerPage = 12;
+            const totalPages = Math.ceil(products.length / itemsPerPage);
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+
+            // This function is called from bindCategoryEvents, need to access currentPage from closure
+            // We'll handle pagination inside bindCategoryEvents
+        }
+
+        initCategoryPage();
+    </script>
+</body>
+</html>

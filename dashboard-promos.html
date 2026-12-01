@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Promo - Admin Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo"><a href="../index.html">Fatur Store</a></div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="dashboard-products.html" class="nav-item">Produk</a>
+                <a href="dashboard-orders.html" class="nav-item">Pesanan</a>
+                <a href="dashboard-vouchers.html" class="nav-item">Voucher</a>
+                <a href="dashboard-shipping.html" class="nav-item">Pengiriman</a>
+                <a href="dashboard-promos.html" class="nav-item active">Promo</a>
+            </nav>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-header"><h1>Kelola Promo</h1></header>
+            <div class="dashboard-content">
+                <div class="add-section">
+                    <button class="btn btn--primary btn--sm" id="add-promo-btn">Tambah Promo</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Tipe</th>
+                            <th>Nilai</th>
+                            <th>Batas Minimal</th>
+                            <th>Maksimal Diskon</th>
+                            <th>Berlaku Sampai</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="promo-list"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function renderPromos() {
+            await store.initialize();
+            const promos = store.getPromos();
+            const list = document.getElementById('promo-list');
+
+            list.innerHTML = promos.map(p => `
+                <tr>
+                    <td>${p.name}</td>
+                    <td><span class="badge badge--${p.type}">${p.type}</span></td>
+                    <td>${store.formatPrice(p.value)}</td>
+                    <td>${store.formatPrice(p.minimumOrder)}</td>
+                    <td>${store.formatPrice(p.maxDiscount || 'Tanpa limit')}</td>
+                    <td>${p.expiresAt ? new Date(p.expiresAt).toLocaleDateString('id-ID') : 'Tidak berlakunya'}</td>
+                    <td><button class="btn-link">Edit</button> <button class="btn-link text-danger">Hapus</button></td>
+                </tr>
+            `).join('');
+        }
+
+        renderPromos();
+    </script>
+</body>
+</html>

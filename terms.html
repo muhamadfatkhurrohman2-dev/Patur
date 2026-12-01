@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syarat & Ketentuan - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="terms"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initTerms() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Syarat & Ketentuan</h1>
+                    <div class="terms-content">
+                        <h2>1. Penggunaan Situs</h2>
+                        <p>Akses dan penggunaan situs Fatur Store tunduk pada syarat dan ketentuan berikut. Dengan menggunakan situs ini, Anda menyetujui semua syarat dan ketentuan yang tercantum di halaman ini.</p>
+
+                        <h2>2. Akun Pengguna</h2>
+                        <p>Anda wajib memberikan informasi yang akurat, lengkap, dan update saat mendaftar. Anda bertanggung jawab untuk menjaga kerahasiaan kata sandi akun Anda.</p>
+
+                        <h2>3. Pesanan</h2>
+                        <p>Semua pesanan tunduk pada ketersediaan barang. Kami berhak menolak atau membatalkan pesanan jika terdapat ketidakacakan harga atau ketersediaan stok.</p>
+
+                        <h2>4. Pembayaran</h2>
+                        <p>Kami menerima berbagai metode pembayaran. Pembayaran harus dilakukan dalam mata uang Rupiah Indonesia, kecuali jika ditentukan lain.</p>
+
+                        <h2>5. Pengiriman</h2>
+                        <p>Estimasi pengiriman tergantung pada lokasi dan metode pengiriman yang dipilih. Kami berusaha secepat mungkin namun tidak menjamin waktu pengiriman tertentu.</p>
+
+                        <h2>6. Penghapusan Akun</h2>
+                        <p>Anda dapat membatalkan akun kapan pun. Kami berhak menghapus akun yang tidak aktif selama 12 bulan.</p>
+
+                        <h2>7. Penanggung Jawab</h2>
+                        <p>Fatur Store tidak bertanggung jawab atas kerusakan langsung, tidak langsung, incidental, atau konsekuensial yang muncul dari penggunaan situs ini.</p>
+
+                        <h2>8. Perubahan Syarat</h2>
+                        <p>Kami berhak mengubah syarat dan ketentuan ini kapan pun. Perubahan akan diberlakukan secara otomatis setelah dipublikasikan di situs ini.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        initTerms();
+    </script>
+</body>
+</html>

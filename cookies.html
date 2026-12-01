@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kekinian - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="cookies"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initCookies() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Kekisanan</h1>
+                    <div class="cookies-content">
+                        <h2>Kekisanan Kami</h2>
+                        <p>Fatur Store menggunakan kekisanan untuk meningkatkan pengalaman pengguna di situs web kami. Kekisanan membantu kami mengingat preferensi Anda dan menganalisis cara pengguna berinteraksi dengan platform kami.</p>
+
+                        <h2>Jenis Kekisanan yang Kami Gunakan</h2>
+
+                        <h3>1. Kekisanan Sesion</h3>
+                        <p>Kekisanan sesion sementara menghapus diri sendiri ketika Anda menutup browser. Kekisanan ini digunakan untuk:</p>
+                        <ul>
+                            <li>Mengingat keranjang belanja Anda</li>
+                            <li>Mengaktifkan login sesi</li>
+                            <li>Mengatur preferensi tampilan</li>
+                        </ul>
+
+                        <h3>2. Kekisanan Persisten</h3>
+                        <p>Kekisanan persisten tetap disimpan di browser hingga berakhir masa berlalu atau dihapus manual. Kekisanan ini digunakan untuk:</p>
+                        <ul>
+                            <li>Mengingat login untuk kunjungan berikutnya</li>
+                            <li>Menganalisis pola penggunaan situs</li>
+                            <li>Menyesuaikan konten dan iklan</li>
+                        </ul>
+
+                        <h3>3. Kekisanan Analitik</h3>
+                        <p>Kekisanan analitik membantu kami memahami cara pengunjung berinteraksi dengan situs kami dengan cara mengumpulkan informasi secara anonim.</p>
+                        <ul>
+                            <li>Jumlah kunjungan halaman</li>
+                            <li>Waktu yang dihabiskan di situs</li>
+                            <li>Halaman yang dikunjungi</li>
+                        </ul>
+
+                        <h2>Kekisanan Ketiga</h2>
+                        <p>Kami juga mungkin menggunakan kekisanan ketiga dari penyedia layanan analitik untuk melacak penggunaan situs kami. Kekisanan ketiga ini berada di luar kontrol kami.</p>
+
+                        <h2>Pengelolaan Kekisanan</h2>
+                        <p>Anda dapat mengontrol kekisanan melalui:</p>
+                        <ul>
+                            <li>Pengaturan browser (menolak atau menghapus kekisanan)</li>
+                            <li>Halaman pengelolaan kekisanan kami</li>
+                        </ul>
+
+                        <h2>Persetujuan</h2>
+                        <p>Dengan menggunakan situs Fatur Store, Anda menyetujui penggunaan kekisanan sesuai dengan kebijakan ini.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        initCookies();
+    </script>
+</body>
+</html>

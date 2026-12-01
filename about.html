@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="about"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initAbout() {
+            await store.initialize();
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Tentang Fatur Store</h1>
+                    <div class="about-content">
+                        <div class="about-image">
+                            <svg viewBox="0 0 400 300" fill="none" style="width: 100%; height: auto;">
+                                <rect width="400" height="300" rx="15" fill="var(--color-primary-light)"/>
+                                <circle cx="200" cy="150" r="80" fill="var(--color-primary)"/>
+                                <text x="200" y="180" text-anchor="middle" fill="white" font-size="24" font-family="system-ui">Fatur Store</text>
+                                <text x="200" y="220" text-anchor="middle" fill="white" font-size="16" font-family="system-ui">E-commerce Indonesia</text>
+                            </svg>
+                        </div>
+                        <div class="about-text">
+                            <h2>Misi Kami</h2>
+                            <p>Fatur Store hadir untuk menghadirkan pengalaman belanja online terbaik bagi seluruh pelanggan Indonesia. Kami berkomitmen menyediakan produk berkualitas, harga yang kompetitif, dan layanan pengiriman yang andal.</p>
+
+                            <h2>Visi</h2>
+                            <p>Menjadi toko online terpercaya yang paling mudah diakses dan memberikan nilai teringgi bagi pelanggan dan pedagang kami.</p>
+
+                            <h2>Sejarah</h2>
+                            <p>Fatur Store didirikan pada tahun 2024 dengan visi memudahkan masyarakat Indonesia untuk membelanja kebutuhan sehari-hari secara online. Dari mulai dengan sekadar 50 produk, kini kami menawarkan ribuan produk di berbagai kategori.</p>
+
+                            <h2>Tim Kami</h2>
+                            <p>Tim kami terdiri dari profesional dari berbagai bidang yang berdedikasi untuk memberikan pengalaman terbaik bagi pelanggan kami. Dari pengembangan teknologi hingga layanan pelanggan, kami berusaha menciptakan platform yang menyenangkan.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        initAbout();
+    </script>
+</body>
+</html>

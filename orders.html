@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan Saya - Fatur Store</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <div id="app-root" data-page="orders"></div>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module">
+        import { store } from '../js/store.js';
+
+        async function initOrders() {
+            await store.initialize();
+            const orders = store.getOrders();
+
+            document.body.innerHTML = `
+                <div class="container">
+                    <h1>Pesanan Saya</h1>
+                    ${orders.length === 0
+                        ? '<p>Anda belum memiliki pesanan.</p><a href="../index.html" class="btn btn--primary">Mulai Belanja</a>'
+                        : `
+                        <div class="orders-list">
+                            ${orders.map(o => `
+                                <div class="order-item">
+                                    <div class="order-item-header">
+                                        <span class="order-id">#${o.id}</span>
+                                        <span class="order-date">${new Date(o.createdAt).toLocaleDateString('id-ID')}</span>
+                                    </div>
+                                    <div class="order-item-summary">
+                                        <p>${o.shippingAddress.firstName} ${o.shippingAddress.lastName}</p>
+                                        <p>Total: ${store.formatPrice(o.total)}</p>
+                                    </div>
+                                    <div class="order-item-status">
+                                        <span class="badge badge--${o.status}">${o.status}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        `
+                    }
+                </div>
+            `;
+        }
+
+        initOrders();
+    </script>
+</body>
+</html>
