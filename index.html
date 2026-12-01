@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fatur Store - Toko Online Terpercaya dengan Produk Berkualitas">
+    <title>Fatur Store - Ecommerce Terpercaya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="header-contact">
+                        <span class="contact-item">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-location"></use></svg>
+                            <span>Jl. Raya No. 123, Jakarta Selatan</span>
+                        </span>
+                        <span class="contact-item">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                            <a href="tel:+622112345678">(021) 1234-5678</span>
+                        </span>
+                        <span class="contact-item">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-email"></use></svg>
+                            <a href="mailto:hello@faturstore.com">hello@faturstore.com</a>
+                        </span>
+                    </div>
+                    <div class="header-actions">
+                        <a href="pages/login.html" class="btn btn-ghost btn-sm" id="login-btn">Masuk</a>
+                        <a href="pages/register.html" class="btn btn-primary btn-sm" id="register-btn">Daftar</a>
+                        <button class="btn btn-ghost btn-sm" id="dashboard-toggle" aria-label="Buka Dashboard Admin">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+                            Admin
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="header-main" role="navigation" aria-label="Navigasi utama">
+            <div class="container">
+                <div class="header-main-content">
+                    <a href="index.html" class="logo" aria-label="Fatur Store - Beranda">
+                        <svg class="logo-icon" aria-hidden="true"><use href="#icon-store"></use></svg>
+                        <span class="logo-text">Fatur Store</span>
+                    </a>
+
+                    <div class="search-wrapper" role="search">
+                        <label for="search-input" class="sr-only">Cari produk</label>
+                        <input type="search" id="search-input" placeholder="Cari produk, kategori, atau brand..." autocomplete="off" aria-autocomplete="list" aria-controls="search-results">
+                        <button type="button" class="search-btn" aria-label="Cari">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                        </button>
+                        <div id="search-results" class="search-results" role="listbox" aria-label="Hasil pencarian"></div>
+                    </div>
+
+                    <div class="header-user-actions">
+                        <button class="icon-btn" id="wishlist-btn" aria-label="Wishlist (0)">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+                            <span class="badge" id="wishlist-count">0</span>
+                        </button>
+                        <button class="icon-btn" id="cart-btn" aria-label="Keranjang (0)">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-cart"></use></svg>
+                            <span class="badge" id="cart-count">0</span>
+                        </button>
+                        <div class="cart-dropdown" id="cart-dropdown" role="dialog" aria-label="Keranjang belanja">
+                            <div class="cart-dropdown-header">
+                                <h3>Keranjang Belanja</h3>
+                                <button class="icon-btn" id="close-cart" aria-label="Tutup keranjang">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                                </button>
+                            </div>
+                            <div class="cart-items" id="cart-items"></div>
+                            <div class="cart-summary" id="cart-summary"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <nav class="header-nav" role="navigation" aria-label="Navigasi kategori">
+            <div class="container">
+                <ul class="nav-list" id="nav-list">
+                    <li><a href="index.html" class="nav-link active" data-category="all">Semua</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Menu mobile">
+        <div class="mobile-menu-panel">
+            <div class="mobile-menu-header">
+                <h2>Menu</h2>
+                <button class="icon-btn" id="close-mobile-menu" aria-label="Tutup menu">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                </button>
+            </div>
+            <nav class="mobile-nav">
+                <ul class="mobile-nav-list" id="mobile-nav-list"></ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-slider" id="hero-slider" role="region" aria-label="Banner promosi">
+                <div class="hero-slides">
+                    <div class="hero-slide active" data-slide="0">
+                        <div class="hero-content">
+                            <span class="hero-badge">Promo Spesial</span>
+                            <h1 id="hero-title">Diskon hingga <span class="highlight">70%</span> untuk Member Baru</h1>
+                            <p>Daftar sekarang dan dapatkan voucher selamat datang Rp50.000 + gratis ongkir</p>
+                            <div class="hero-actions">
+                                <a href="pages/register.html" class="btn btn-primary btn-lg">Daftar Sekarang</a>
+                                <a href="#featured-products" class="btn btn-outline btn-lg">Belanja Sekarang</a>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="hero-image-container">
+                                <img src="assets/images/hero-1.svg" alt="Promo diskon 70% member baru" class="hero-image">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-slide" data-slide="1">
+                        <div class="hero-content">
+                            <span class="hero-badge">Gratis Ongkir</span>
+                            <h1>Gratis Ongkir <span class="highlight">Tanpa Minimum</span> Belanja</h1>
+                            <p>Kirim ke seluruh Indonesia tanpa biaya tambahan. COD tersedia di area tertentu</p>
+                            <div class="hero-actions">
+                                <a href="#featured-products" class="btn btn-primary btn-lg">Mulai Belanja</a>
+                                <a href="pages/help.html#shipping" class="btn btn-outline btn-lg">Detail Pengiriman</a>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="hero-image-container">
+                                <img src="assets/images/hero-2.svg" alt="Gratis ongkir seluruh Indonesia" class="hero-image">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-slide" data-slide="2">
+                        <div class="hero-content">
+                            <span class="hero-badge">Produk Terbaru</span>
+                            <h1>Koleksi <span class="highlight">Musim Ini</span> Sudah Tiba</h1>
+                            <p>Temukan fashion, elektronik, kecantikan, dan rumah tangga terbaru dengan harga terbaik</p>
+                            <div class="hero-actions">
+                                <a href="#new-arrivals" class="btn btn-primary btn-lg">Lihat Koleksi</a>
+                                <a href="#categories" class="btn btn-outline btn-lg">Semua Kategori</a>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="hero-image-container">
+                                <img src="assets/images/hero-3.svg" alt="Koleksi musim baru" class="hero-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="hero-nav hero-prev" aria-label="Slide sebelumnya">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+                </button>
+                <button class="hero-nav hero-next" aria-label="Slide selanjutnya">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+                </button>
+                <div class="hero-dots" role="tablist" aria-label="Navigasi slide"></div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="categories" class="categories" aria-labelledby="categories-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="categories-title">Kategori Populer</h2>
+                    <a href="pages/category.html" class="btn btn-ghost">Lihat Semua</a>
+                </header>
+                <div class="categories-grid" id="categories-grid" role="list"></div>
+            </div>
+        </section>
+
+        <!-- Flash Sale -->
+        <section class="flash-sale" aria-labelledby="flash-sale-title">
+            <div class="container">
+                <header class="section-header flash-sale-header">
+                    <div>
+                        <span class="section-badge">Flash Sale</span>
+                        <h2 id="flash-sale-title">Penawaran Terbatas</h2>
+                    </div>
+                    <div class="countdown-timer" id="flash-sale-timer" aria-live="polite">
+                        <div class="timer-item">
+                            <span class="timer-value" id="timer-hours">00</span>
+                            <span class="timer-label">Jam</span>
+                        </div>
+                        <span class="timer-separator">:</span>
+                        <div class="timer-item">
+                            <span class="timer-value" id="timer-minutes">00</span>
+                            <span class="timer-label">Menit</span>
+                        </div>
+                        <span class="timer-separator">:</span>
+                        <div class="timer-item">
+                            <span class="timer-value" id="timer-seconds">00</span>
+                            <span class="timer-label">Detik</span>
+                        </div>
+                    </div>
+                </header>
+                <div class="products-carousel" id="flash-sale-products" role="list"></div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="featured-products" class="featured-products" aria-labelledby="featured-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="featured-title">Produk Unggulan</h2>
+                    <div class="section-tabs" role="tablist" aria-label="Filter produk">
+                        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="all">Semua</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-tab="bestseller">Best Seller</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-tab="new">Terbaru</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-tab="discount">Diskon</button>
+                    </div>
+                </header>
+                <div class="products-grid" id="featured-products-grid" role="list"></div>
+                <div class="load-more-wrapper">
+                    <button class="btn btn-outline btn-lg" id="load-more-btn">Muat Lebih Banyak</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Arrivals -->
+        <section id="new-arrivals" class="new-arrivals" aria-labelledby="new-arrivals-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="new-arrivals-title">Produk Terbaru</h2>
+                    <a href="pages/category.html?filter=new" class="btn btn-ghost">Lihat Semua</a>
+                </header>
+                <div class="products-carousel" id="new-arrivals-products" role="list"></div>
+            </div>
+        </section>
+
+        <!-- Brands -->
+        <section class="brands" aria-labelledby="brands-title">
+            <div class="container">
+                <h2 id="brands-title" class="sr-only">Brand Mitra</h2>
+                <div class="brands-slider" id="brands-slider">
+                    <div class="brands-track" id="brands-track"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features" aria-labelledby="features-title">
+            <div class="container">
+                <h2 id="features-title" class="sr-only">Keunggulan Fatur Store</h2>
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>
+                        </div>
+                        <h3>Garansi Resmi</h3>
+                        <p>Semua produk bergaransi resmi distributor dengan klaim mudah dan cepat</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-truck"></use></svg>
+                        </div>
+                        <h3>Pengiriman Cepat</h3>
+                        <p>Dikirim hari yang sama untuk order sebelum siang, tracking real-time</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+                        </div>
+                        <h3>Retur Mudah</h3>
+                        <p>Kebijakan retur 7 hari tanpa alasan, proses refund cepat ke saldo</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-support"></use></svg>
+                        </div>
+                        <h3>Support 24/7</h3>
+                        <p>Tim customer service siap membantu kapan saja via chat, telepon, email</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter" aria-labelledby="newsletter-title">
+            <div class="container">
+                <div class="newsletter-content">
+                    <div class="newsletter-info">
+                        <h2 id="newsletter-title">Dapatkan Promo Eksklusif</h2>
+                        <p>Langganan newsletter untuk mendapatkan info promo, produk terbaru, dan voucher khusus member</p>
+                        <ul class="newsletter-benefits">
+                            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Voucher selamat datang Rp25.000</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Akses early bird flash sale</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Tips & review produk terbaru</li>
+                        </ul>
+                    </div>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <div class="form-group">
+                            <label for="newsletter-email" class="sr-only">Alamat email</label>
+                            <input type="email" id="newsletter-email" placeholder="Masukkan email Anda" required autocomplete="email">
+                            <button type="submit" class="btn btn-primary">Langganan</button>
+                        </div>
+                        <p class="form-hint">Tidak ada spam. Hanya promo terbaik. <a href="pages/privacy.html">Kebijakan Privasi</a></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo" aria-label="Fatur Store - Beranda">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-store"></use></svg>
+                        <span>Fatur Store</span>
+                    </a>
+                    <p class="footer-tagline">Toko online terpercaya dengan ribuan produk berkualitas, harga terjangkau, dan pelayanan terbaik untuk kepuasan Anda.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><svg class="icon" aria-hidden="true"><use href="#icon-twitter"></use></svg></a>
+                        <a href="#" class="social-link" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#icon-youtube"></use></svg></a>
+                        <a href="#" class="social-link" aria-label="TikTok"><svg class="icon" aria-hidden="true"><use href="#icon-tiktok"></use></svg></a>
+                    </div>
+                </div>
+
+                <nav class="footer-nav" aria-label="Layanan pelanggan">
+                    <h3>Layanan Pelanggan</h3>
+                    <ul>
+                        <li><a href="pages/help.html">Bantuan & FAQ</a></li>
+                        <li><a href="pages/shipping.html">Informasi Pengiriman</a></li>
+                        <li><a href="pages/returns.html">Kebijakan Retur</a></li>
+                        <li><a href="pages/tracking.html">Cek Status Pesanan</a></li>
+                        <li><a href="pages/contact.html">Hubungi Kami</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav" aria-label="Tentang kami">
+                    <h3>Tentang Kami</h3>
+                    <ul>
+                        <li><a href="pages/about.html">Profil Perusahaan</a></li>
+                        <li><a href="pages/careers.html">Karir</a></li>
+                        <li><a href="pages/press.html">Pers & Media</a></li>
+                        <li><a href="pages/partners.html">Mitra Bisnis</a></li>
+                        <li><a href="pages/sustainability.html">Keberlanjutan</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav" aria-label="Kebijakan">
+                    <h3>Kebijakan</h3>
+                    <ul>
+                        <li><a href="pages/privacy.html">Kebijakan Privasi</a></li>
+                        <li><a href="pages/terms.html">Syarat & Ketentuan</a></li>
+                        <li><a href="pages/cookies.html">Kebijakan Cookie</a></li>
+                        <li><a href="pages/accessibility.html">Aksesibilitas</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-contact">
+                    <h3>Hubungi Kami</h3>
+                    <address>
+                        <p>Jl. Raya No. 123, Jakarta Selatan 12345</p>
+                        <p><a href="tel:+622112345678">(021) 1234-5678</a></p>
+                        <p><a href="mailto:hello@faturstore.com">hello@faturstore.com</a></p>
+                        <p>Senin - Sabtu: 09:00 - 21:00 WIB</p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="payment-methods">
+                    <span class="payment-label">Metode Pembayaran:</span>
+                    <div class="payment-icons">
+                        <img src="assets/images/payment-visa.svg" alt="Visa" loading="lazy">
+                        <img src="assets/images/payment-mastercard.svg" alt="Mastercard" loading="lazy">
+                        <img src="assets/images/payment-bca.svg" alt="BCA" loading="lazy">
+                        <img src="assets/images/payment-mandiri.svg" alt="Mandiri" loading="lazy">
+                        <img src="assets/images/payment-gopay.svg" alt="GoPay" loading="lazy">
+                        <img src="assets/images/payment-ovo.svg" alt="OVO" loading="lazy">
+                        <img src="assets/images/payment-dana.svg" alt="DANA" loading="lazy">
+                        <img src="assets/images/payment-shopeepay.svg" alt="ShopeePay" loading="lazy">
+                        <img src="assets/images/payment-cod.svg" alt="COD" loading="lazy">
+                    </div>
+                </div>
+                <p class="copyright">&copy; 2025 Fatur Store. Hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SVG Sprite -->
+    <svg class="svg-sprite" aria-hidden="true">
+        <symbol id="icon-store" viewBox="0 0 24 24"><path d="M20 4v16l-8-4-8 4V4l8-4 8 4zM4 8v12l8 4 8-4V8l-8-4-8 4z"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
+        <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1 0 8"/></symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+        <symbol id="icon-location" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="icon-email" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+        <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+        <symbol id="icon-truck" viewBox="0 0 24 24"><path d="M18 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"/><path d="M2 18h18"/><path d="M14 14v4"/><path d="M6 14v4"/><path d="M10 6h.01"/><path d="M10 10h.01"/></symbol>
+        <symbol id="icon-refresh" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></symbol>
+        <symbol id="icon-support" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></symbol>
+        <symbol id="icon-tiktok" viewBox="0 0 24 24"><path d="M21 4.5V21a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 21v-15A1.5 1.5 0 0 1 4.5 3h15A1.5 1.5 0 0 1 21 4.5z"/><path d="M12.5 17V8.5"/><path d="M8 13.5h9"/><path d="M16.5 5H17v9h-.5"/></symbol>
+    </svg>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container" role="region" aria-label="Notifikasi" aria-live="polite"></div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button class="icon-btn modal-close" aria-label="Tutup modal">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
